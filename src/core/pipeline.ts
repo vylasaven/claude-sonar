@@ -272,7 +272,7 @@ function handleStop(event: StopEvent, config: SonarConfig): FormatResult {
       if (entries.length > 0) {
         const summary = summarizeDigest(entries);
         saveLastDigest(event.session_id, summary.ttsText);
-
+        summary.contextText = ""; // stop hook doesn't support additionalContext
         const hookOutput = buildHookOutput({
           formatted: summary,
           verbosity: config.verbosity,
@@ -286,7 +286,7 @@ function handleStop(event: StopEvent, config: SonarConfig): FormatResult {
   }
 
   const formatted: FormattedOutput = {
-    contextText: "Claude finished responding.",
+    contextText: "", //stop hook doesn't support additionalContext
     ttsText: "Done.",
   };
 
@@ -327,7 +327,7 @@ function handleSubagentStop(event: SubagentStopEvent, config: SonarConfig): Form
   const agentType = event.subagent_type || "unknown";
 
   const formatted: FormattedOutput = {
-    contextText: `${agentType} agent done.`,
+    contextText: "", //stop hook doesn't support additionalContext
     ttsText: `${agentType} agent done.`,
   };
 
