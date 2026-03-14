@@ -80,7 +80,7 @@ function buildAdditionalContext(
   significanceLevel?: SignificanceLevel,
 ): string | undefined {
   // Empty formatted output → no additionalContext
-  if (!formatted.ttsText && !formatted.contextText) {
+  if (!formatted.contextText) {
     return undefined;
   }
 

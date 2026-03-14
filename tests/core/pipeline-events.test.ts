@@ -19,7 +19,7 @@ describe("Stop event handling", () => {
     });
     const result = processHookEvent(input, config());
     expect(result.ttsText).toBe("Done.");
-    expect(getContext(result)).toContain("finished");
+    expect(getContext(result)).toBe("");
   });
 
   it("sets hookEventName to Stop", () => {
@@ -63,7 +63,7 @@ describe("SubagentStop event handling", () => {
     });
     const result = processHookEvent(input, config());
     expect(result.ttsText).toBe("debugger agent done.");
-    expect(getContext(result)).toContain("debugger agent done");
+    expect(getContext(result)).toBe("");
   });
 
   it("handles missing subagent_type", () => {
