@@ -57,6 +57,13 @@ export function buildHookOutput(
 
   const additionalContext = buildAdditionalContext(formatted, verb, sigLevel);
 
+  // Stop and SubagentStop events do not support hookSpecificOutput in the schema
+  const supportsHookSpecificOutput = evName !== "Stop" && evName !== "SubagentStop";
+
+  if (!supportsHookSpecificOutput) {
+    return {};
+  }
+
   const result: HookJsonOutput = {
     hookSpecificOutput: {
       hookEventName: evName,
@@ -80,7 +87,7 @@ function buildAdditionalContext(
   significanceLevel?: SignificanceLevel,
 ): string | undefined {
   // Empty formatted output → no additionalContext
-  if (!formatted.ttsText && !formatted.contextText) {
+  if (!formatted.contextText) {
     return undefined;
   }
 
